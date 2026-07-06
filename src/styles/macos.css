@@ -7,11 +7,14 @@
 .bw-aurora {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  /* Clip only the x-axis so the glow never adds a horizontal scrollbar, while
+     keeping vertical scrolling intact (overflow:hidden here would propagate to
+     the viewport and block page scroll). */
+  overflow-x: clip;
 }
 .bw-aurora::before {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: -30%;
   z-index: -2;
   background:
@@ -24,7 +27,7 @@
 }
 .bw-aurora::after {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: -1;
   background-image:
