@@ -121,3 +121,28 @@
   box-shadow: var(--bw-shadow-window);
 }
 .bw-media-frame img { width: 100%; display: block; }
+
+/* --- Logo wall (partners / certifications) -------------------------------- */
+.bw-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bw-space-6) var(--bw-space-7);
+}
+.bw-logos__item { display: inline-flex; align-items: center; }
+.bw-logos__item img {
+  height: var(--bw-logo-h, 34px);
+  width: auto;
+  max-width: 160px;
+  display: block;
+  object-fit: contain;
+}
+.bw-logos--muted .bw-logos__item img {
+  filter: grayscale(1);
+  opacity: 0.6;
+  transition: filter var(--bw-duration) var(--bw-ease-out),
+    opacity var(--bw-duration) var(--bw-ease-out);
+}
+.bw-logos--muted .bw-logos__item:hover img { filter: none; opacity: 1; }
+

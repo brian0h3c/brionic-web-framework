@@ -79,3 +79,27 @@
 .bw-article-card__meta { font-size: var(--bw-text-xs); color: var(--bw-text-tertiary); }
 .bw-article-card__title { font-size: var(--bw-text-lg); font-weight: var(--bw-weight-semibold); }
 .bw-article-card__excerpt { font-size: var(--bw-text-sm); color: var(--bw-text-secondary); }
+
+/* --- Testimonial ---------------------------------------------------------- */
+.bw-testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bw-space-4);
+  height: 100%;
+  padding: var(--bw-space-5);
+  background: var(--bw-bg-elevated);
+  border: 1px solid var(--bw-hairline);
+  border-radius: var(--bw-radius-lg);
+  box-shadow: var(--bw-shadow-sm);
+}
+.bw-testimonial__stars { color: var(--bw-yellow); letter-spacing: 2px; font-size: var(--bw-text-sm); }
+.bw-testimonial__quote {
+  font-size: var(--bw-text-lg);
+  line-height: var(--bw-leading-snug);
+  color: var(--bw-text);
+  margin: 0;
+}
+.bw-testimonial__author { display: flex; align-items: center; gap: var(--bw-space-3); margin-top: auto; }
+.bw-testimonial__name { font-weight: var(--bw-weight-semibold); }
+.bw-testimonial__role { font-size: var(--bw-text-sm); color: var(--bw-text-tertiary); }
+

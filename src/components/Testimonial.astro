@@ -1,0 +1,36 @@
+---
+/**
+ * Testimonial — a review/quote card with rating, quote, and author.
+ */
+export interface Props {
+  quote: string;
+  name: string;
+  role?: string;
+  rating?: number;
+  avatar?: string;
+  class?: string;
+}
+const { quote, name, role, rating, avatar, class: className = "" } = Astro.props;
+const initials = name
+  .split(" ")
+  .map((p) => p[0])
+  .slice(0, 2)
+  .join("")
+  .toUpperCase();
+---
+<figure class={`bw-testimonial ${className}`.trim()}>
+  {rating && (
+    <div class="bw-testimonial__stars" aria-label={`Rated ${rating} out of 5`}>
+      {"★".repeat(Math.round(rating))}{"☆".repeat(5 - Math.round(rating))}
+    </div>
+  )}
+  <blockquote class="bw-testimonial__quote">“{quote}”</blockquote>
+  <figcaption class="bw-testimonial__author">
+    <span class="bw-avatar">{avatar ? <img src={avatar} alt={name} /> : initials}</span>
+    <div>
+      <div class="bw-testimonial__name">{name}</div>
+      {role && <div class="bw-testimonial__role">{role}</div>}
+    </div>
+  </figcaption>
+</figure>
+

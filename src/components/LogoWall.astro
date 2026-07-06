@@ -1,0 +1,36 @@
+---
+/**
+ * LogoWall — a responsive strip of partner / certification / customer logos.
+ * `muted` renders them grayscale, revealing full color on hover (a clean way
+ * to unify logos with different colors).
+ */
+export interface Logo {
+  src: string;
+  alt: string;
+  href?: string;
+}
+export interface Props {
+  logos: Logo[];
+  muted?: boolean;
+  /** Logo height in px. */
+  height?: number;
+  class?: string;
+}
+const { logos, muted = false, height = 34, class: className = "" } = Astro.props;
+---
+<div
+  class={`bw-logos ${muted ? "bw-logos--muted" : ""} ${className}`.trim()}
+  style={`--bw-logo-h:${height}px`}
+>
+  {logos.map((l) =>
+    l.href ? (
+      <a class="bw-logos__item" href={l.href} target="_blank" rel="noopener" aria-label={l.alt}>
+        <img src={l.src} alt={l.alt} loading="lazy" decoding="async" />
+      </a>
+    ) : (
+      <span class="bw-logos__item">
+        <img src={l.src} alt={l.alt} loading="lazy" decoding="async" />
+      </span>
+    ),
+  )}
+</div>
