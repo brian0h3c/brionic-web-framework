@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from "astro:content";
+import LegalLayout from "../../layouts/LegalLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  author: { "@type": "Organization", name: post.data.author },
+};
+---
+<LegalLayout
+  title={post.data.title}
+  description={post.data.description}
+>
+  <p class="bw-prose__meta">{fmt(post.data.pubDate)} · {post.data.author}</p>
+  <div class="bw-prose"><Content /></div>
+  <p style="margin-top:var(--bw-space-7)"><a href="/blog">← Back to blog</a></p>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+</LegalLayout>

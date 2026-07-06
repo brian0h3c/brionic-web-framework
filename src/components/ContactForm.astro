@@ -1,0 +1,89 @@
+---
+/**
+ * ContactForm — accessible lead/contact form with a honeypot and client-side
+ * validation. Submits JSON to your backend (see examples/server/contact.ts),
+ * which must ALSO validate, rate-limit, and check the honeypot server-side.
+ */
+export interface Props {
+  endpoint?: string;
+  /** Show a company/subject field. */
+  subject?: boolean;
+  class?: string;
+}
+const { endpoint = "/api/contact", subject = true, class: className = "" } = Astro.props;
+---
+<form class={`bw-form ${className}`.trim()} data-bw-contact data-endpoint={endpoint} novalidate>
+  <div class="bw-form__row">
+    <div class="bw-field">
+      <label class="bw-label" for="cf-name">Name</label>
+      <input class="bw-input" id="cf-name" name="name" type="text" autocomplete="name" required />
+    </div>
+    <div class="bw-field">
+      <label class="bw-label" for="cf-email">Email</label>
+      <input class="bw-input" id="cf-email" name="email" type="email" autocomplete="email" required />
+    </div>
+  </div>
+
+  {subject && (
+    <div class="bw-field">
+      <label class="bw-label" for="cf-subject">Subject</label>
+      <input class="bw-input" id="cf-subject" name="subject" type="text" />
+    </div>
+  )}
+
+  <div class="bw-field">
+    <label class="bw-label" for="cf-message">Message</label>
+    <textarea class="bw-textarea" id="cf-message" name="message" required minlength="10"></textarea>
+  </div>
+
+  <!-- Honeypot: real users never fill this; bots do. -->
+  <div class="bw-hp" aria-hidden="true">
+    <label>Leave this field empty
+      <input type="text" name="website" tabindex="-1" autocomplete="off" />
+    </label>
+  </div>
+
+  <div class="bw-row bw-row--between">
+    <button class="bw-btn bw-btn--primary" type="submit">Send message</button>
+    <span class="bw-form__status" data-bw-status role="status" aria-live="polite"></span>
+  </div>
+</form>
+
+<script is:inline data-bw-contact-script>
+  document.addEventListener("submit", async (e) => {
+    const form = e.target.closest("[data-bw-contact]");
+    if (!form) return;
+    e.preventDefault();
+    const status = form.querySelector("[data-bw-status]");
+    const setStatus = (msg, state) => {
+      if (!status) return;
+      status.textContent = msg;
+      status.dataset.state = state || "";
+    };
+
+    const data = Object.fromEntries(new FormData(form).entries());
+    if (data.website) return; // honeypot tripped — silently drop
+    if (!data.name || !data.email || !data.message || String(data.message).length < 10) {
+      return setStatus("Please fill in all fields.", "error");
+    }
+
+    const btn = form.querySelector('button[type="submit"]');
+    btn?.setAttribute("aria-disabled", "true");
+    setStatus("Sending…", "");
+    try {
+      const res = await fetch(form.dataset.endpoint || "/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        credentials: "same-origin",
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      setStatus("Thanks! We'll be in touch shortly.", "success");
+    } catch (_) {
+      setStatus("Something went wrong. Please email us directly.", "error");
+    } finally {
+      btn?.removeAttribute("aria-disabled");
+    }
+  });
+</script>

@@ -1,0 +1,25 @@
+---
+/**
+ * LegalLayout — a clean, readable layout for Terms, Privacy, and other prose
+ * pages. Wraps BaseLayout and renders children inside a `.bw-prose` container.
+ */
+import BaseLayout from "./BaseLayout.astro";
+
+export interface Props {
+  title: string;
+  description: string;
+  /** Human-readable "last updated" date. */
+  updated?: string;
+  noindex?: boolean;
+}
+const { title, description, updated, noindex } = Astro.props;
+---
+<BaseLayout title={title} description={description} noindex={noindex}>
+  <main class="bw-container bw-section">
+    <article class="bw-prose">
+      <h1>{title}</h1>
+      {updated && <p class="bw-prose__meta">Last updated: {updated}</p>}
+      <slot />
+    </article>
+  </main>
+</BaseLayout>

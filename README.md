@@ -40,6 +40,20 @@ npm run dev            # open the living style guide at http://localhost:4321
 npm run build          # static build → dist/
 ```
 
+## Scaffold a new site (CLI)
+
+Spin up a fresh, production-ready site wired to this framework — SEO, sitemap,
+and hardened security headers included:
+
+```bash
+# from a clone of this repo
+node bin/create-brionic-site.mjs my-client-site --url https://myclient.com
+cd my-client-site && npm install && npm run dev
+```
+
+The generated project imports the framework as a git dependency, so updates flow
+through with `npm update @brionic/web-framework`.
+
 ## Using it in another site
 
 **Astro / Node project** — add as a git dependency:
@@ -82,15 +96,50 @@ src/
 │   ├── SEO.astro        Meta / OG / Twitter / JSON-LD
 │   ├── Button, Badge, Card, Alert, Window, Dock, Navbar, Hero, Footer
 │   ├── Switch, Accordion, Modal, Tabs, Stat, ThemeToggle …
+│   ├── ProductCard, Price, Rating, QuantityStepper, CartItem, OrderSummary
+│   ├── PaymentMethods, Breadcrumb, Pagination, Toast, Skeleton
+│   └── ContactForm, CookieConsent, Analytics
+├── connectors/          Secure payment connectors (see connectors/README.md)
+│   ├── client.ts        Browser-safe checkout helper (no secrets)
+│   ├── types.ts
+│   └── server/          Stripe, PayPal, Square, Brionic — SERVER ONLY
+├── content.config.ts    Blog + case-study collections (SEO content)
+├── content/             Sample markdown posts & case studies
 ├── layouts/
-│   └── BaseLayout.astro HTML shell + SEO + no-flash theme switch
+│   ├── BaseLayout.astro HTML shell + SEO + no-flash theme switch
+│   └── LegalLayout.astro Prose layout for Terms/Privacy
 └── pages/
-    └── index.astro      Living style guide (showcases every component)
+    ├── index.astro      Living style guide (showcases every component)
+    ├── blog/            Blog index + [...slug] detail (content collections)
+    ├── contact.astro    Contact form + consent + analytics demo
+    └── terms.astro, privacy.astro
+bin/
+└── create-brionic-site.mjs   CLI scaffolder (npm create brionic-site)
+examples/server/         Reference backend routes (checkout, contact)
 public/
 ├── favicon.svg
 ├── robots.txt
 └── _headers             Hardened security headers baseline
 ```
+
+## Recipes
+
+**E-commerce** — `ProductCard`, `CartItem`, `OrderSummary`, and `PaymentMethods`
+give you a storefront. Payments route through secure hosted checkout (Stripe,
+PayPal, Square, or Brionic crypto) — see [`src/connectors/README.md`](src/connectors/README.md).
+
+**Blog / case studies** — drop markdown into `src/content/blog` or
+`src/content/case-studies`; schemas live in `src/content.config.ts`.
+
+**Contact form** — `<ContactForm />` with a honeypot; pair it with the secure
+handler in [`examples/server/contact.ts`](examples/server/contact.ts)
+(rate-limit + validation).
+
+**Privacy-first analytics** — `<Analytics domain="yoursite.com" requireConsent />`
+loads cookieless analytics, honors Do-Not-Track, and can gate behind
+`<CookieConsent />`.
+
+**Legal pages** — `LegalLayout` + starter `terms.astro` / `privacy.astro`.
 
 ## Design tokens
 

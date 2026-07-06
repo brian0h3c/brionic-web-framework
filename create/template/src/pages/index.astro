@@ -1,0 +1,46 @@
+---
+import BaseLayout from '@brionic/web-framework/layouts/BaseLayout.astro';
+import Navbar from '@brionic/web-framework/components/Navbar.astro';
+import Hero from '@brionic/web-framework/components/Hero.astro';
+import Button from '@brionic/web-framework/components/Button.astro';
+import Card from '@brionic/web-framework/components/Card.astro';
+import Footer from '@brionic/web-framework/components/Footer.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: '{{PROJECT_NAME}}',
+  url: '{{SITE_URL}}',
+};
+---
+<BaseLayout
+  title="{{PROJECT_NAME}} — fast, secure & modern"
+  description="A fast, secure website built on the Brionic Web Framework."
+  backdrop="aurora"
+  jsonLd={jsonLd}
+>
+  <div style="padding-top:var(--bw-space-4)">
+    <Navbar brand="{{PROJECT_NAME}}" links={[{ label: 'Services', href: '#services' }, { label: 'Contact', href: '/contact' }]} />
+  </div>
+
+  <Hero
+    eyebrow="Welcome"
+    title={`Your new <span class="bw-gradient-text">fast &amp; secure</span> site`}
+    lead="Built on the Brionic Web Framework — static, SEO-ready, and privacy-first."
+  >
+    <Button href="/contact" variant="primary" size="lg" pill>Get in touch</Button>
+  </Hero>
+
+  <section id="services" class="bw-container bw-section">
+    <div class="bw-grid bw-grid--3">
+      <Card title="Fast" icon="⚡" iconBg="var(--bw-gradient-sunset)" hover>Instant loads and great Core Web Vitals.</Card>
+      <Card title="Secure" icon="🔒" iconBg="var(--bw-gradient-ocean)" hover>Static output with a hardened CSP.</Card>
+      <Card title="Found" icon="🚀" iconBg="var(--bw-gradient-mint)" hover>SEO and structured data built in.</Card>
+    </div>
+  </section>
+
+  <Footer
+    brand="{{PROJECT_NAME}}"
+    columns={[{ heading: 'Company', links: [{ label: 'Contact', href: '/contact' }, { label: 'Privacy', href: '/privacy' }, { label: 'Terms', href: '/terms' }] }]}
+  />
+</BaseLayout>

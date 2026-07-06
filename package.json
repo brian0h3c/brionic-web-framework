@@ -18,6 +18,9 @@
     "ui",
     "brionic"
   ],
+  "bin": {
+    "create-brionic-site": "bin/create-brionic-site.mjs"
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -37,7 +40,9 @@
     "src/styles",
     "src/components",
     "src/layouts",
-    "src/connectors"
+    "src/connectors",
+    "bin",
+    "create"
   ],
   "dependencies": {
     "astro": "^5.13.0"

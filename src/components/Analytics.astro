@@ -1,0 +1,61 @@
+---
+/**
+ * Analytics — privacy-first, cookieless web analytics. Defaults to a
+ * self-hostable Plausible-compatible script. No cookies, no cross-site
+ * tracking, honors Do-Not-Track. Renders nothing if `domain` is unset.
+ *
+ * If `requireConsent` is true, the script only loads after the visitor accepts
+ * via <CookieConsent /> (listens for the `bw:consent` event).
+ */
+export interface Props {
+  /** Your site domain, e.g. "brionicsecurity.com". */
+  domain?: string;
+  /** Analytics script src (self-hosted or plausible.io). */
+  src?: string;
+  /** Gate loading behind CookieConsent acceptance. */
+  requireConsent?: boolean;
+}
+const {
+  domain,
+  src = "https://plausible.io/js/script.js",
+  requireConsent = false,
+} = Astro.props;
+---
+{domain && (
+  <script
+    is:inline
+    data-bw-analytics
+    data-domain={domain}
+    data-src={src}
+    data-require-consent={requireConsent ? "1" : "0"}
+  >
+    (() => {
+      const cfg = document.currentScript;
+      const domain = cfg.dataset.domain;
+      const src = cfg.dataset.src;
+      const requireConsent = cfg.dataset.requireConsent === "1";
+
+      // Respect Do-Not-Track.
+      if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+
+      const load = () => {
+        if (document.querySelector("script[data-bw-analytics-loaded]")) return;
+        const s = document.createElement("script");
+        s.defer = true;
+        s.src = src;
+        s.setAttribute("data-domain", domain);
+        s.setAttribute("data-bw-analytics-loaded", "");
+        document.head.appendChild(s);
+      };
+
+      if (!requireConsent) {
+        load();
+      } else {
+        let consent = null;
+        try { consent = localStorage.getItem("bw-consent"); } catch (_) {}
+        if (consent === "accepted") load();
+        else window.addEventListener("bw:consent", (e) => { if (e.detail === "accepted") load(); });
+      }
+    })();
+  </script>
+)}

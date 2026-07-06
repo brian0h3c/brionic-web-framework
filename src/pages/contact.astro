@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import ContactForm from "../components/ContactForm.astro";
+import CookieConsent from "../components/CookieConsent.astro";
+import Analytics from "../components/Analytics.astro";
+---
+<BaseLayout
+  title="Contact — Brionic Web Framework"
+  description="Get in touch. Secure, spam-resistant contact form with honeypot and server-side validation."
+  backdrop="aurora"
+>
+  <div style="padding-top:var(--bw-space-4)">
+    <Navbar brand="◆ Brionic" links={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: "Contact", href: "/contact" }]} />
+  </div>
+
+  <main class="bw-container bw-section">
+    <div class="bw-grid bw-grid--2" style="align-items:start; gap:var(--bw-space-8)">
+      <div>
+        <span class="bw-eyebrow">Get in touch</span>
+        <h1>Let's talk</h1>
+        <p class="bw-lead">Tell us about your project. This form is protected by a honeypot and server-side rate limiting — no spam, no tracking.</p>
+        <div class="bw-stack" style="margin-top:var(--bw-space-5)">
+          <div class="bw-trustline">🔒 No data is sold. Ever.</div>
+          <div class="bw-trustline">⚡ We reply within one business day.</div>
+        </div>
+      </div>
+      <div class="bw-card">
+        <ContactForm endpoint="/api/contact" />
+      </div>
+    </div>
+  </main>
+
+  <Footer brand="◆ Brionic" />
+
+  <!-- Privacy-first: consent banner + cookieless analytics (set your domain). -->
+  <CookieConsent policyHref="/privacy" />
+  <Analytics domain={undefined} requireConsent />
+</BaseLayout>

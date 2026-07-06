@@ -1,0 +1,52 @@
+---
+/**
+ * CookieConsent — a privacy-first consent banner. Because the framework uses
+ * NO tracking cookies by default, this is opt-in and only needed if a site
+ * adds analytics/marketing. It stores the choice in localStorage (not a cookie)
+ * and dispatches `bw:consent` events so scripts can gate themselves.
+ */
+export interface Props {
+  policyHref?: string;
+  message?: string;
+}
+const {
+  policyHref = "/privacy",
+  message = "We use privacy-friendly, cookieless analytics to improve this site. No personal data is sold — ever.",
+} = Astro.props;
+---
+<div class="bw-consent" data-bw-consent hidden>
+  <p class="bw-consent__text">
+    {message} <a href={policyHref}>Learn more</a>.
+  </p>
+  <div class="bw-consent__actions">
+    <button class="bw-btn bw-btn--ghost bw-btn--sm" data-bw-consent-decline>Decline</button>
+    <button class="bw-btn bw-btn--primary bw-btn--sm" data-bw-consent-accept>Accept</button>
+  </div>
+</div>
+
+<script is:inline data-bw-consent-script>
+  (() => {
+    const KEY = "bw-consent";
+    const banner = document.querySelector("[data-bw-consent]");
+    if (!banner) return;
+    const emit = (value) =>
+      window.dispatchEvent(new CustomEvent("bw:consent", { detail: value }));
+
+    let saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (_) {}
+
+    if (saved === "accepted" || saved === "declined") {
+      emit(saved);
+    } else {
+      banner.hidden = false;
+    }
+
+    const choose = (value) => {
+      try { localStorage.setItem(KEY, value); } catch (_) {}
+      banner.hidden = true;
+      emit(value);
+    };
+    banner.querySelector("[data-bw-consent-accept]")?.addEventListener("click", () => choose("accepted"));
+    banner.querySelector("[data-bw-consent-decline]")?.addEventListener("click", () => choose("declined"));
+  })();
+</script>
