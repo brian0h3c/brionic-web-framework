@@ -1,6 +1,7 @@
 ---
 /**
- * Navbar — sticky, glassy floating navigation pill.
+ * Navbar — sticky, glassy floating navigation pill with an optional logo,
+ * a call-to-action button, and a responsive hamburger menu on mobile.
  */
 export interface NavLink {
   label: string;
@@ -8,17 +9,73 @@ export interface NavLink {
 }
 export interface Props {
   brand?: string;
+  /** Optional logo image src. Renders instead of the brand text. */
+  logo?: string;
+  logoAlt?: string;
   links?: NavLink[];
+  /** Optional call-to-action button shown in the bar and mobile menu. */
+  cta?: { label: string; href: string };
   class?: string;
 }
-const { brand = "Brionic", links = [], class: className = "" } = Astro.props;
+const {
+  brand = "Brionic",
+  logo,
+  logoAlt,
+  links = [],
+  cta,
+  class: className = "",
+} = Astro.props;
 ---
-<nav class={`bw-navbar ${className}`.trim()}>
-  <a class="bw-navbar__brand" href="/">{brand}</a>
-  <div class="bw-navbar__links">
+<nav class={`bw-navbar ${className}`.trim()} data-bw-nav>
+  <a class="bw-navbar__brand" href="/" aria-label={logoAlt ?? brand}>
+    {logo ? <img class="bw-navbar__logo" src={logo} alt={logoAlt ?? brand} /> : brand}
+  </a>
+
+  <button
+    class="bw-navbar__burger"
+    type="button"
+    aria-label="Toggle menu"
+    aria-expanded="false"
+    data-bw-nav-toggle
+  >
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="bw-navbar__links" data-bw-nav-menu>
     {links.map((l) => (
       <a class="bw-navbar__link" href={l.href}>{l.label}</a>
     ))}
+    <slot />
+    {cta && (
+      <a class="bw-btn bw-btn--primary bw-btn--sm bw-btn--pill bw-navbar__cta" href={cta.href}>
+        {cta.label}
+      </a>
+    )}
   </div>
-  <slot />
 </nav>
+
+<script is:inline data-bw-nav-script>
+  document.addEventListener("click", (e) => {
+    const toggle = e.target.closest("[data-bw-nav-toggle]");
+    if (toggle) {
+      const nav = toggle.closest("[data-bw-nav]");
+      const open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      return;
+    }
+    const nav = document.querySelector("[data-bw-nav].is-open");
+    if (!nav) return;
+    if (e.target.closest("[data-bw-nav-menu] a") || !e.target.closest("[data-bw-nav]")) {
+      nav.classList.remove("is-open");
+      nav.querySelector("[data-bw-nav-toggle]")?.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const nav = document.querySelector("[data-bw-nav].is-open");
+    if (nav) {
+      nav.classList.remove("is-open");
+      nav.querySelector("[data-bw-nav-toggle]")?.setAttribute("aria-expanded", "false");
+    }
+  });
+</script>

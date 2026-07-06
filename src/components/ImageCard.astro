@@ -1,0 +1,36 @@
+---
+/**
+ * ImageCard — a photo with a gradient overlay caption. Use in showcase grids.
+ */
+export interface Props {
+  image: string;
+  imageAlt?: string;
+  title?: string;
+  text?: string;
+  tag?: string;
+  href?: string;
+  wide?: boolean;
+  class?: string;
+}
+const {
+  image,
+  imageAlt = "",
+  title,
+  text,
+  tag,
+  href,
+  wide = false,
+  class: className = "",
+} = Astro.props;
+const Tag = href ? "a" : "figure";
+---
+<Tag class={`bw-image-card ${wide ? "bw-image-card--wide" : ""} ${className}`.trim()} href={href}>
+  <img src={image} alt={imageAlt} loading="lazy" decoding="async" />
+  {(tag || title || text) && (
+    <figcaption class="bw-image-card__cap">
+      {tag && <span class="bw-image-card__tag">{tag}</span>}
+      {title && <span class="bw-image-card__title">{title}</span>}
+      {text && <span class="bw-image-card__text">{text}</span>}
+    </figcaption>
+  )}
+</Tag>

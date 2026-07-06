@@ -1,0 +1,46 @@
+---
+/**
+ * FeatureRow — an alternating image + text section with a layered look:
+ * a soft colored glow behind the image and an optional floating glass badge
+ * card overlapping a corner. Great for showcasing a feature with a photo.
+ */
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  image: string;
+  imageAlt?: string;
+  /** Put the image on the right instead of the left. */
+  reverse?: boolean;
+  /** Optional floating badge card overlapping the image. */
+  badge?: { icon?: string; title: string; text?: string };
+  class?: string;
+}
+const {
+  eyebrow,
+  title,
+  image,
+  imageAlt = "",
+  reverse = false,
+  badge,
+  class: className = "",
+} = Astro.props;
+---
+<div class={`bw-feature-row ${reverse ? "bw-feature-row--reverse" : ""} ${className}`.trim()}>
+  <div class="bw-feature-row__media">
+    <img class="bw-feature-row__img" src={image} alt={imageAlt} loading="lazy" decoding="async" />
+    {badge && (
+      <div class="bw-feature-row__badge">
+        {badge.icon && <span class="bw-feature-row__badge-icon">{badge.icon}</span>}
+        <span>
+          <span class="bw-feature-row__badge-title">{badge.title}</span>
+          {badge.text && <><br /><span class="bw-feature-row__badge-text">{badge.text}</span></>}
+        </span>
+      </div>
+    )}
+  </div>
+  <div class="bw-feature-row__text">
+    {eyebrow && <span class="bw-eyebrow">{eyebrow}</span>}
+    <h2>{title}</h2>
+    <div class="bw-stack" style="margin-top:var(--bw-space-4)"><slot /></div>
+  </div>
+</div>
