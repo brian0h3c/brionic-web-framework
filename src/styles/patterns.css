@@ -103,3 +103,67 @@
 .bw-testimonial__name { font-weight: var(--bw-weight-semibold); }
 .bw-testimonial__role { font-size: var(--bw-text-sm); color: var(--bw-text-tertiary); }
 
+/* --- Floating contact widget (FAB) ---------------------------------------- */
+.bw-fab {
+  position: fixed;
+  right: var(--bw-space-5);
+  bottom: var(--bw-space-5);
+  z-index: var(--bw-z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--bw-space-3);
+}
+.bw-fab__menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--bw-space-2);
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transform-origin: bottom right;
+  pointer-events: none;
+  transition: opacity var(--bw-duration) var(--bw-ease-out),
+    transform var(--bw-duration) var(--bw-ease-spring);
+}
+.bw-fab.is-open .bw-fab__menu { opacity: 1; transform: none; pointer-events: auto; }
+.bw-fab__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bw-space-2);
+  padding: 0.45em 0.9em 0.45em 0.5em;
+  font-size: var(--bw-text-sm);
+  font-weight: var(--bw-weight-semibold);
+  color: var(--bw-text);
+  background: var(--bw-surface-glass-strong);
+  -webkit-backdrop-filter: var(--bw-blur); backdrop-filter: var(--bw-blur);
+  border: 1px solid var(--bw-hairline);
+  border-radius: var(--bw-radius-pill);
+  box-shadow: var(--bw-shadow-md);
+  white-space: nowrap;
+  transition: transform var(--bw-duration-fast) var(--bw-ease-spring);
+}
+.bw-fab__item:hover { transform: translateX(-3px); color: var(--bw-text); }
+.bw-fab__ic {
+  width: 30px; height: 30px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1rem;
+}
+.bw-fab__toggle {
+  width: 58px; height: 58px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.6rem;
+  background: var(--bw-gradient-ocean);
+  box-shadow: var(--bw-shadow-glow), var(--bw-shadow-md);
+  transition: transform var(--bw-duration) var(--bw-ease-spring);
+}
+.bw-fab__toggle:hover { transform: scale(1.06); }
+.bw-fab.is-open .bw-fab__toggle { transform: rotate(90deg); }
+@media (max-width: 520px) {
+  .bw-fab { right: var(--bw-space-4); bottom: var(--bw-space-4); }
+}
+

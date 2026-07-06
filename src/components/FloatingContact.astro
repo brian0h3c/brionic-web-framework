@@ -1,0 +1,68 @@
+---
+/**
+ * FloatingContact — a floating action button that expands into quick contact
+ * channels (text / WhatsApp / email / call). No live-phone dependency: each
+ * channel is just a link (sms:, https://wa.me/, mailto:, tel:).
+ */
+export interface Channel {
+  label: string;
+  href: string;
+  /** Emoji or short text icon. */
+  icon: string;
+  /** Background color for the icon bubble. */
+  color: string;
+  /** Open in a new tab (e.g. WhatsApp web). */
+  external?: boolean;
+}
+export interface Props {
+  channels: Channel[];
+  toggleIcon?: string;
+  label?: string;
+  class?: string;
+}
+const { channels, toggleIcon = "💬", label = "Contact us", class: className = "" } = Astro.props;
+---
+<div class={`bw-fab ${className}`.trim()} data-bw-fab>
+  <div class="bw-fab__menu" data-bw-fab-menu>
+    {channels.map((c) => (
+      <a
+        class="bw-fab__item"
+        href={c.href}
+        target={c.external ? "_blank" : undefined}
+        rel={c.external ? "noopener" : undefined}
+      >
+        <span class="bw-fab__ic" style={`background:${c.color}`} aria-hidden="true">{c.icon}</span>
+        <span>{c.label}</span>
+      </a>
+    ))}
+  </div>
+  <button class="bw-fab__toggle" type="button" data-bw-fab-toggle aria-label={label} aria-expanded="false">
+    <span aria-hidden="true">{toggleIcon}</span>
+  </button>
+</div>
+
+<script is:inline data-bw-fab-script>
+  document.addEventListener("click", (e) => {
+    const toggle = e.target.closest("[data-bw-fab-toggle]");
+    if (toggle) {
+      const fab = toggle.closest("[data-bw-fab]");
+      const open = fab.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      return;
+    }
+    // Close when clicking outside an open widget.
+    const openFab = document.querySelector("[data-bw-fab].is-open");
+    if (openFab && !e.target.closest("[data-bw-fab]")) {
+      openFab.classList.remove("is-open");
+      openFab.querySelector("[data-bw-fab-toggle]")?.setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const openFab = document.querySelector("[data-bw-fab].is-open");
+    if (openFab) {
+      openFab.classList.remove("is-open");
+      openFab.querySelector("[data-bw-fab-toggle]")?.setAttribute("aria-expanded", "false");
+    }
+  });
+</script>
