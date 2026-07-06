@@ -30,6 +30,17 @@ single **baseline** you pull into each new project. It gives you:
 > **Design language:** inspired by the macOS interface (vibrancy, continuous
 > rounded corners, SF system typography, the vivid system color set).
 
+## Documentation
+
+Full guides live in [`docs/`](docs/README.md):
+
+- [Getting Started](docs/getting-started.md) — install, scaffold, consume
+- [Components](docs/components.md) — API reference for every component
+- [Design Tokens](docs/tokens.md) — colors, type, spacing, theming
+- [Recipes](docs/recipes.md) — e-commerce, blog, forms, analytics, legal
+- [Payment Connectors](src/connectors/README.md) — secure checkout
+- [Changelog](CHANGELOG.md)
+
 ## Quick start
 
 ```bash
