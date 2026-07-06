@@ -7,10 +7,9 @@
 .bw-aurora {
   position: relative;
   isolation: isolate;
-  /* Clip only the x-axis so the glow never adds a horizontal scrollbar, while
-     keeping vertical scrolling intact (overflow:hidden here would propagate to
-     the viewport and block page scroll). */
-  overflow-x: clip;
+  /* No overflow constraint here: the glow layers below are position:fixed, so
+     they never create scrollable overflow. Setting overflow on <body> would
+     propagate to the viewport and block page scrolling. */
 }
 .bw-aurora::before {
   content: "";
