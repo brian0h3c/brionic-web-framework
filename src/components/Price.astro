@@ -1,0 +1,12 @@
+---
+export interface Props {
+  now: string;
+  was?: string;
+  currency?: string;
+}
+const { now, was, currency = "$" } = Astro.props;
+---
+<span class="bw-price">
+  <span class="bw-price__now">{currency}{now}</span>
+  {was && <span class="bw-price__was">{currency}{was}</span>}
+</span>

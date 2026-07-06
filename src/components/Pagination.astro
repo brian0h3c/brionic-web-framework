@@ -1,0 +1,18 @@
+---
+export interface Props {
+  current: number;
+  total: number;
+  hrefFor?: (page: number) => string;
+}
+const { current, total, hrefFor = (p: number) => `?page=${p}` } = Astro.props;
+const pages = Array.from({ length: total }, (_, i) => i + 1);
+---
+<nav class="bw-pagination" aria-label="Pagination">
+  {pages.map((p) => (
+    <a
+      class={`bw-pagination__item ${p === current ? "is-active" : ""}`.trim()}
+      href={hrefFor(p)}
+      aria-current={p === current ? "page" : undefined}
+    >{p}</a>
+  ))}
+</nav>

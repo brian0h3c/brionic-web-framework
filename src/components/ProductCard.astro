@@ -1,0 +1,42 @@
+---
+import Price from "./Price.astro";
+import Rating from "./Rating.astro";
+/**
+ * ProductCard — storefront product tile with media, badge, rating and price.
+ */
+export interface Props {
+  title: string;
+  image?: string;
+  price: string;
+  compareAt?: string;
+  currency?: string;
+  badge?: string;
+  badgeColor?: "accent" | "green" | "red" | "orange" | "purple";
+  rating?: number;
+  reviews?: number;
+  href?: string;
+  class?: string;
+}
+const {
+  title, image, price, compareAt, currency = "$",
+  badge, badgeColor = "green", rating, reviews,
+  href = "#", class: className = "",
+} = Astro.props;
+---
+<article class={`bw-product ${className}`.trim()}>
+  <a class="bw-product__media" href={href} aria-label={title}>
+    {image
+      ? <img src={image} alt={title} loading="lazy" decoding="async" />
+      : <div class="bw-skeleton" style="width:100%;height:100%"></div>}
+    {badge && <span class={`bw-product__badge bw-badge bw-badge--${badgeColor}`}>{badge}</span>}
+    <span class="bw-product__fav" role="button" aria-label="Save">♡</span>
+  </a>
+  <div class="bw-product__body">
+    <a href={href}><h3 class="bw-product__title">{title}</h3></a>
+    {typeof rating === "number" && <Rating value={rating} count={reviews} />}
+    <div class="bw-product__foot">
+      <Price now={price} was={compareAt} currency={currency} />
+      <button class="bw-btn bw-btn--primary bw-btn--sm">Add</button>
+    </div>
+  </div>
+</article>

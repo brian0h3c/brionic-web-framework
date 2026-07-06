@@ -28,12 +28,16 @@
   "exports": {
     "./styles/*": "./src/styles/*",
     "./components/*": "./src/components/*",
-    "./layouts/*": "./src/layouts/*"
+    "./layouts/*": "./src/layouts/*",
+    "./connectors/client": "./src/connectors/client.ts",
+    "./connectors/server": "./src/connectors/server/index.ts",
+    "./connectors/types": "./src/connectors/types.ts"
   },
   "files": [
     "src/styles",
     "src/components",
-    "src/layouts"
+    "src/layouts",
+    "src/connectors"
   ],
   "dependencies": {
     "astro": "^5.13.0"

@@ -1,0 +1,25 @@
+---
+/**
+ * Toast — a global toast region + a `bwToast(message, opts)` helper.
+ * Include once per page, then call bwToast("Added to cart ✓").
+ */
+---
+<div class="bw-toast-region" id="bw-toasts" aria-live="polite" aria-atomic="true"></div>
+
+<script is:inline data-bw-toast-script>
+  window.bwToast = (message, opts = {}) => {
+    const region = document.getElementById("bw-toasts");
+    if (!region) return;
+    const el = document.createElement("div");
+    el.className = "bw-toast";
+    el.setAttribute("role", "status");
+    el.innerHTML = `<span>${opts.icon ?? "✅"}</span><span>${message}</span>`;
+    region.appendChild(el);
+    setTimeout(() => {
+      el.style.transition = "opacity .3s, transform .3s";
+      el.style.opacity = "0";
+      el.style.transform = "translateY(8px)";
+      setTimeout(() => el.remove(), 320);
+    }, opts.duration ?? 3000);
+  };
+</script>

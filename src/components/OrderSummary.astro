@@ -1,0 +1,27 @@
+---
+/**
+ * OrderSummary — subtotal / shipping / tax / total block.
+ */
+export interface SummaryLine {
+  label: string;
+  value: string;
+}
+export interface Props {
+  lines: SummaryLine[];
+  total: string;
+  currency?: string;
+}
+const { lines, total, currency = "$" } = Astro.props;
+---
+<div class="bw-summary">
+  {lines.map((l) => (
+    <div class="bw-summary__row">
+      <span>{l.label}</span>
+      <span>{l.value}</span>
+    </div>
+  ))}
+  <div class="bw-summary__total">
+    <span>Total</span>
+    <span>{currency}{total}</span>
+  </div>
+</div>

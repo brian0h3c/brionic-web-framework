@@ -1,0 +1,32 @@
+---
+/**
+ * QuantityStepper — accessible +/- quantity control with a tiny inline script.
+ */
+export interface Props {
+  value?: number;
+  min?: number;
+  max?: number;
+  name?: string;
+}
+const { value = 1, min = 1, max = 99, name = "qty" } = Astro.props;
+---
+<div class="bw-stepper" data-bw-stepper data-min={min} data-max={max}>
+  <button class="bw-stepper__btn" type="button" data-bw-step="-1" aria-label="Decrease">−</button>
+  <input class="bw-stepper__value" type="text" inputmode="numeric" name={name}
+    value={value} aria-label="Quantity" readonly />
+  <button class="bw-stepper__btn" type="button" data-bw-step="1" aria-label="Increase">+</button>
+</div>
+
+<script is:inline data-bw-stepper-script>
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-bw-step]");
+    if (!btn) return;
+    const root = btn.closest("[data-bw-stepper]");
+    const input = root.querySelector(".bw-stepper__value");
+    const min = Number(root.dataset.min ?? 1);
+    const max = Number(root.dataset.max ?? 99);
+    const next = Math.min(max, Math.max(min, Number(input.value || min) + Number(btn.dataset.bwStep)));
+    input.value = String(next);
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+</script>

@@ -1,0 +1,73 @@
+---
+/**
+ * PaymentMethods — a row of provider buttons that start a SECURE, hosted
+ * checkout. Clicking a method calls your backend (never a secret key in the
+ * browser); the backend creates a hosted checkout session and returns a URL
+ * to redirect to. See src/connectors/ and examples/server/ for the pattern.
+ */
+export interface Props {
+  /** Which providers to show, in order. */
+  methods?: ("square" | "paypal" | "stripe" | "applepay" | "googlepay" | "brionic")[];
+  /** Your backend endpoint that creates a hosted checkout. */
+  endpoint?: string;
+  class?: string;
+}
+const {
+  methods = ["stripe", "paypal", "square", "applepay", "brionic"],
+  endpoint = "/api/checkout",
+  class: className = "",
+} = Astro.props;
+
+const brands: Record<string, { label: string; color: string }> = {
+  square:    { label: "Square",    color: "#3E4348" },
+  paypal:    { label: "PayPal",    color: "#003087" },
+  stripe:    { label: "Stripe",    color: "#635BFF" },
+  applepay:  { label: "Apple\u00A0Pay", color: "#000000" },
+  googlepay: { label: "Google\u00A0Pay", color: "#4285F4" },
+  brionic:   { label: "Pay with crypto", color: "#d92b32" },
+};
+---
+<div class={`bw-paymethods ${className}`.trim()} data-bw-pay data-endpoint={endpoint}>
+  {methods.map((m) => (
+    <button
+      type="button"
+      class="bw-paymethod bw-paymethod--secure"
+      data-provider={m}
+    >
+      <span aria-hidden="true" style={`display:inline-block;width:10px;height:10px;border-radius:50%;background:${brands[m].color}`}></span>
+      {brands[m].label}
+    </button>
+  ))}
+</div>
+<p class="bw-trustline" style="margin-top:var(--bw-space-3)">
+  🔒 Payments are processed on the provider's secure, PCI-compliant hosted
+  checkout. No card details ever touch this site.
+</p>
+
+<script is:inline data-bw-pay-script>
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-provider]");
+    if (!btn) return;
+    const root = btn.closest("[data-bw-pay]");
+    const endpoint = root?.dataset.endpoint || "/api/checkout";
+    const provider = btn.dataset.provider;
+    btn.setAttribute("aria-disabled", "true");
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ provider }),
+        credentials: "same-origin",
+      });
+      const data = await res.json();
+      if (data && data.url) {
+        window.location.assign(data.url); // redirect to hosted checkout
+      } else {
+        throw new Error("No checkout URL returned");
+      }
+    } catch (err) {
+      btn.removeAttribute("aria-disabled");
+      root?.dispatchEvent(new CustomEvent("bw:checkout-error", { detail: err }));
+    }
+  });
+</script>

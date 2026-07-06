@@ -14,6 +14,12 @@ import Accordion from "../components/Accordion.astro";
 import Modal from "../components/Modal.astro";
 import Stat from "../components/Stat.astro";
 import Footer from "../components/Footer.astro";
+import ProductCard from "../components/ProductCard.astro";
+import CartItem from "../components/CartItem.astro";
+import OrderSummary from "../components/OrderSummary.astro";
+import PaymentMethods from "../components/PaymentMethods.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import Pagination from "../components/Pagination.astro";
 
 const systemColors = [
   ["Red", "#ff3b30"], ["Orange", "#ff9500"], ["Yellow", "#ffcc00"],
@@ -67,6 +73,7 @@ const section = "bw-container bw-section";
       links={[
         { label: "Colors", href: "#colors" },
         { label: "Components", href: "#components" },
+        { label: "Store", href: "#store" },
         { label: "macOS", href: "#macos" },
         { label: "Docs", href: "#usage" },
       ]}
@@ -87,7 +94,7 @@ const section = "bw-container bw-section";
   <!-- Stats -->
   <section class={section}>
     <div class="bw-grid bw-grid--4">
-      <Stat value="20+" label="Components" />
+      <Stat value="30+" label="Components" />
       <Stat value="0 KB" label="JS by default" />
       <Stat value="100" label="Lighthouse target" />
       <Stat value="A+" label="Security headers" />
@@ -222,6 +229,68 @@ const section = "bw-container bw-section";
           </tbody>
         </table>
       </div>
+    </div>
+  </section>
+
+  <!-- E-commerce -->
+  <section id="store" class={section}>
+    <span class="bw-eyebrow">E-commerce</span>
+    <h2>A storefront in a box</h2>
+    <p class="bw-lead">Products, cart, checkout and secure payment connectors — Square, PayPal, Stripe &amp; crypto.</p>
+
+    <div style="margin-top:var(--bw-space-5)">
+      <Breadcrumb items={[
+        { label: "Home", href: "#" },
+        { label: "Security", href: "#" },
+        { label: "Backup Plans" },
+      ]} />
+    </div>
+
+    <div class="bw-grid bw-grid--3" style="margin-top:var(--bw-space-5)">
+      <ProductCard
+        title="Encrypted Backup Plan"
+        price="49.99" compareAt="69.99"
+        badge="Save 28%" badgeColor="red"
+        rating={4.5} reviews={128}
+      />
+      <ProductCard
+        title="Managed MFA Rollout"
+        price="199.00"
+        badge="Popular" badgeColor="purple"
+        rating={5} reviews={54}
+      />
+      <ProductCard
+        title="YubiKey Hardware Bundle"
+        price="89.00"
+        badge="In stock" badgeColor="green"
+        rating={4} reviews={31}
+      />
+    </div>
+
+    <div class="bw-grid bw-grid--2" style="margin-top:var(--bw-space-6); align-items:start">
+      <div class="bw-card">
+        <h3 style="margin-bottom:var(--bw-space-3)">Your cart</h3>
+        <CartItem title="Encrypted Backup Plan" variant="Annual · 1 TB" price="49.99" qty={1} />
+        <CartItem title="YubiKey Hardware Bundle" variant="USB-C · 2-pack" price="89.00" qty={2} />
+      </div>
+      <div class="bw-card">
+        <h3 style="margin-bottom:var(--bw-space-4)">Checkout</h3>
+        <OrderSummary
+          lines={[
+            { label: "Subtotal", value: "$227.00" },
+            { label: "Shipping", value: "Free" },
+            { label: "Tax", value: "$18.16" },
+          ]}
+          total="245.16"
+        />
+        <div style="margin-top:var(--bw-space-5)">
+          <PaymentMethods methods={["stripe", "paypal", "square", "applepay", "brionic"]} />
+        </div>
+      </div>
+    </div>
+
+    <div class="bw-row bw-row--center" style="margin-top:var(--bw-space-6)">
+      <Pagination current={2} total={5} />
     </div>
   </section>
 

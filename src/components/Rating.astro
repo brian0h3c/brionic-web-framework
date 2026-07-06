@@ -1,0 +1,19 @@
+---
+/**
+ * Rating — star rating out of 5 (supports halves).
+ */
+export interface Props {
+  value: number;
+  count?: number;
+}
+const { value, count } = Astro.props;
+const full = Math.floor(value);
+const half = value - full >= 0.5;
+const stars = Array.from({ length: 5 }, (_, i) =>
+  i < full ? "★" : i === full && half ? "⯨" : "☆"
+);
+---
+<span class="bw-rating" aria-label={`Rated ${value} out of 5`}>
+  {stars.map((s) => <span aria-hidden="true">{s}</span>)}
+  {typeof count === "number" && <span class="bw-rating__count">({count})</span>}
+</span>

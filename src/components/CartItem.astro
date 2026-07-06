@@ -1,0 +1,24 @@
+---
+import Price from "./Price.astro";
+import QuantityStepper from "./QuantityStepper.astro";
+export interface Props {
+  title: string;
+  variant?: string;
+  price: string;
+  currency?: string;
+  image?: string;
+  qty?: number;
+}
+const { title, variant, price, currency = "$", image, qty = 1 } = Astro.props;
+---
+<div class="bw-cart-item">
+  {image
+    ? <img class="bw-cart-item__thumb" src={image} alt={title} loading="lazy" />
+    : <div class="bw-cart-item__thumb bw-skeleton"></div>}
+  <div>
+    <div class="bw-cart-item__title">{title}</div>
+    {variant && <div class="bw-cart-item__meta">{variant}</div>}
+    <div style="margin-top:var(--bw-space-2)"><QuantityStepper value={qty} /></div>
+  </div>
+  <Price now={price} currency={currency} />
+</div>
