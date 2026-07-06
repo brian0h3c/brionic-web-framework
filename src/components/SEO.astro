@@ -1,0 +1,63 @@
+---
+/**
+ * SEO — a single, reusable <head> block with strong SEO + social defaults.
+ * Drop this into any page's <head> to get titles, canonical, Open Graph,
+ * Twitter cards, and optional JSON-LD structured data.
+ */
+export interface Props {
+  title: string;
+  description: string;
+  /** Canonical/absolute URL of this page. */
+  url?: string;
+  /** Absolute URL to a social share image (1200x630 recommended). */
+  image?: string;
+  siteName?: string;
+  locale?: string;
+  type?: "website" | "article";
+  /** Set true on pages that should not be indexed. */
+  noindex?: boolean;
+  /** Optional JSON-LD object (Organization, LocalBusiness, Product, etc.). */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  url = Astro.url.href,
+  image,
+  siteName = "Brionic",
+  locale = "en_US",
+  type = "website",
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={url} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={url} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:locale" content={locale} />
+{image && <meta property="og:image" content={image} />}
+
+<!-- Twitter -->
+<meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{image && <meta name="twitter:image" content={image} />}
+
+{
+  jsonLd && (
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd)}
+    />
+  )
+}

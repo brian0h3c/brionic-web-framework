@@ -1,0 +1,123 @@
+/* =============================================================================
+   Brionic Web Framework — macOS chrome
+   Window traffic-lights, dock, menu bar, and the animated aurora backdrop.
+   ============================================================================= */
+
+/* --- Animated aurora / desktop backdrop ---------------------------------- */
+.bw-aurora {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.bw-aurora::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  z-index: -2;
+  background:
+    radial-gradient(40% 40% at 20% 20%, rgba(88, 86, 214, 0.55), transparent 60%),
+    radial-gradient(45% 45% at 80% 15%, rgba(50, 173, 230, 0.5), transparent 60%),
+    radial-gradient(50% 50% at 70% 80%, rgba(255, 45, 85, 0.45), transparent 60%),
+    radial-gradient(45% 45% at 25% 85%, rgba(52, 199, 89, 0.45), transparent 60%);
+  filter: blur(40px);
+  animation: bw-aurora-drift 22s var(--bw-ease-out) infinite alternate;
+}
+.bw-aurora::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(127, 127, 127, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 127, 127, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+}
+@keyframes bw-aurora-drift {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  100% { transform: translate3d(3%, -3%, 0) rotate(8deg) scale(1.12); }
+}
+
+/* --- Window --------------------------------------------------------------- */
+.bw-window {
+  border-radius: var(--bw-radius-lg);
+  background: var(--bw-bg-elevated);
+  border: 1px solid var(--bw-hairline);
+  box-shadow: var(--bw-shadow-window);
+  overflow: hidden;
+}
+.bw-window__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--bw-space-3);
+  padding: var(--bw-space-3) var(--bw-space-4);
+  background: var(--bw-surface-glass-strong);
+  -webkit-backdrop-filter: var(--bw-blur);
+  backdrop-filter: var(--bw-blur);
+  border-bottom: 1px solid var(--bw-hairline);
+}
+.bw-traffic { display: flex; gap: 8px; }
+.bw-traffic span {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.2);
+}
+.bw-traffic span:nth-child(1) { background: var(--bw-tl-red); }
+.bw-traffic span:nth-child(2) { background: var(--bw-tl-yellow); }
+.bw-traffic span:nth-child(3) { background: var(--bw-tl-green); }
+.bw-window__title {
+  flex: 1;
+  text-align: center;
+  font-size: var(--bw-text-sm);
+  font-weight: var(--bw-weight-semibold);
+  color: var(--bw-text-secondary);
+}
+.bw-window__body { padding: var(--bw-space-5); }
+
+/* --- Menu bar ------------------------------------------------------------- */
+.bw-menubar {
+  display: flex;
+  align-items: center;
+  gap: var(--bw-space-4);
+  height: 30px;
+  padding-inline: var(--bw-space-4);
+  font-size: var(--bw-text-sm);
+  font-weight: var(--bw-weight-medium);
+  background: var(--bw-surface-glass);
+  -webkit-backdrop-filter: var(--bw-blur);
+  backdrop-filter: var(--bw-blur);
+  border-bottom: 1px solid var(--bw-hairline);
+  border-radius: var(--bw-radius-md) var(--bw-radius-md) 0 0;
+}
+.bw-menubar__brand { font-weight: var(--bw-weight-bold); }
+.bw-menubar__spacer { flex: 1; }
+
+/* --- Dock ----------------------------------------------------------------- */
+.bw-dock {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: var(--bw-space-3);
+  padding: var(--bw-space-3) var(--bw-space-4);
+  background: var(--bw-surface-glass);
+  -webkit-backdrop-filter: var(--bw-blur-thick);
+  backdrop-filter: var(--bw-blur-thick);
+  border: 1px solid var(--bw-hairline);
+  border-radius: var(--bw-radius-xl);
+  box-shadow: var(--bw-shadow-md);
+}
+.bw-dock__item {
+  width: 52px; height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--bw-radius-md);
+  font-size: 1.6rem;
+  color: #fff;
+  box-shadow: var(--bw-shadow-sm);
+  transition: transform var(--bw-duration) var(--bw-ease-spring);
+  will-change: transform;
+}
+.bw-dock__item:hover {
+  transform: translateY(-12px) scale(1.18);
+}

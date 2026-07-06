@@ -1,0 +1,22 @@
+---
+export interface Props {
+  variant?: "info" | "success" | "warning" | "danger";
+  title?: string;
+  icon?: string;
+  class?: string;
+}
+const icons = { info: "ℹ️", success: "✅", warning: "⚠️", danger: "⛔" } as const;
+const { variant = "info", title, icon, class: className = "" } = Astro.props;
+const cls = [
+  "bw-alert",
+  variant !== "info" && `bw-alert--${variant}`,
+  className,
+].filter(Boolean).join(" ");
+---
+<div class={cls} role="alert">
+  <span class="bw-alert__icon">{icon ?? icons[variant]}</span>
+  <div>
+    {title && <div class="bw-alert__title">{title}</div>}
+    <div class="bw-alert__text"><slot /></div>
+  </div>
+</div>

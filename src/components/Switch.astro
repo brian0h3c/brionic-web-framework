@@ -1,0 +1,16 @@
+---
+/**
+ * Switch — accessible macOS toggle. Renders a real checkbox for forms.
+ */
+export interface Props {
+  label?: string;
+  name?: string;
+  checked?: boolean;
+}
+const { label, name, checked = false } = Astro.props;
+---
+<label class="bw-switch">
+  <input type="checkbox" name={name} checked={checked} />
+  <span class="bw-switch__track"><span class="bw-switch__thumb"></span></span>
+  {label && <span>{label}</span>}
+</label>

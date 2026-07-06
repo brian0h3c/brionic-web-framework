@@ -1,0 +1,15 @@
+---
+export interface Props {
+  color?: "accent" | "gray" | "green" | "red" | "orange" | "purple";
+  dot?: boolean;
+  class?: string;
+}
+const { color = "accent", dot = false, class: className = "" } = Astro.props;
+const classes = [
+  "bw-badge",
+  color !== "accent" && `bw-badge--${color}`,
+  dot && "bw-badge--dot",
+  className,
+].filter(Boolean).join(" ");
+---
+<span class={classes}><slot /></span>

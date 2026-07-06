@@ -1,0 +1,22 @@
+---
+/**
+ * Accordion — native <details> based, zero-JS, accessible.
+ */
+export interface AccordionItem {
+  summary: string;
+  body: string;
+}
+export interface Props {
+  items: AccordionItem[];
+  class?: string;
+}
+const { items, class: className = "" } = Astro.props;
+---
+<div class={`bw-accordion ${className}`.trim()}>
+  {items.map((item, i) => (
+    <details class="bw-accordion__item" open={i === 0}>
+      <summary class="bw-accordion__summary">{item.summary}</summary>
+      <div class="bw-accordion__body" set:html={item.body} />
+    </details>
+  ))}
+</div>

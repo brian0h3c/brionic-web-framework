@@ -1,0 +1,24 @@
+---
+/**
+ * Navbar — sticky, glassy floating navigation pill.
+ */
+export interface NavLink {
+  label: string;
+  href: string;
+}
+export interface Props {
+  brand?: string;
+  links?: NavLink[];
+  class?: string;
+}
+const { brand = "Brionic", links = [], class: className = "" } = Astro.props;
+---
+<nav class={`bw-navbar ${className}`.trim()}>
+  <a class="bw-navbar__brand" href="/">{brand}</a>
+  <div class="bw-navbar__links">
+    {links.map((l) => (
+      <a class="bw-navbar__link" href={l.href}>{l.label}</a>
+    ))}
+  </div>
+  <slot />
+</nav>

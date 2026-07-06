@@ -1,0 +1,15 @@
+# Security headers for static hosting (Netlify / Cloudflare Pages `_headers`,
+# or copy the values into an Apache .htaccess / Nginx add_header block).
+#
+# These give any site built on the Brionic Web Framework a strong baseline:
+# no framing, no MIME sniffing, HTTPS-only, a locked-down CSP, and a
+# restrictive permissions policy. Tighten `connect-src`/`img-src` per site.
+
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin

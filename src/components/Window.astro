@@ -1,0 +1,18 @@
+---
+/**
+ * Window — a macOS window frame with traffic lights. Great for hero visuals,
+ * screenshots, code demos, or wrapping any content in an app-like chrome.
+ */
+export interface Props {
+  title?: string;
+  class?: string;
+}
+const { title, class: className = "" } = Astro.props;
+---
+<div class={`bw-window ${className}`.trim()}>
+  <div class="bw-window__bar">
+    <span class="bw-traffic"><span></span><span></span><span></span></span>
+    {title && <span class="bw-window__title">{title}</span>}
+  </div>
+  <div class="bw-window__body"><slot /></div>
+</div>

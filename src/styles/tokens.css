@@ -1,0 +1,190 @@
+/* =============================================================================
+   Brionic Web Framework — Design Tokens
+   macOS-inspired design language: vibrancy, glass, soft depth, vivid color.
+   Consume these variables anywhere (Astro, plain HTML, WordPress, React).
+   ============================================================================= */
+
+:root {
+  /* ---------------------------------------------------------------------------
+     Brand
+     --------------------------------------------------------------------------- */
+  --bw-brand: #d92b32;          /* Brionic Red */
+  --bw-brand-deep: #b81d23;     /* Deep Red */
+  --bw-brand-gold: #c9a23c;     /* Gold accent */
+
+  /* ---------------------------------------------------------------------------
+     macOS system colors (the vivid, colorful palette)
+     --------------------------------------------------------------------------- */
+  --bw-red: #ff3b30;
+  --bw-orange: #ff9500;
+  --bw-yellow: #ffcc00;
+  --bw-green: #34c759;
+  --bw-mint: #00c7be;
+  --bw-teal: #30b0c7;
+  --bw-cyan: #32ade6;
+  --bw-blue: #007aff;
+  --bw-indigo: #5856d6;
+  --bw-purple: #af52de;
+  --bw-pink: #ff2d55;
+  --bw-brown: #a2845e;
+
+  /* Primary accent (macOS default "blue" accent) */
+  --bw-accent: var(--bw-blue);
+  --bw-accent-hover: #0a84ff;
+
+  /* Traffic-light window controls */
+  --bw-tl-red: #ff5f57;
+  --bw-tl-yellow: #febc2e;
+  --bw-tl-green: #28c840;
+
+  /* Signature gradients */
+  --bw-gradient-brand: linear-gradient(135deg, #ff3b30 0%, #ff2d55 50%, #af52de 100%);
+  --bw-gradient-ocean: linear-gradient(135deg, #32ade6 0%, #007aff 50%, #5856d6 100%);
+  --bw-gradient-sunset: linear-gradient(135deg, #ff9500 0%, #ff2d55 50%, #af52de 100%);
+  --bw-gradient-mint: linear-gradient(135deg, #00c7be 0%, #34c759 100%);
+  --bw-gradient-aurora: linear-gradient(120deg, #5856d6, #007aff, #32ade6, #34c759, #ffcc00, #ff9500, #ff2d55);
+
+  /* ---------------------------------------------------------------------------
+     Neutral surfaces (LIGHT theme is the default)
+     --------------------------------------------------------------------------- */
+  --bw-bg: #f5f5f7;                     /* app background (macOS light gray) */
+  --bw-bg-elevated: #ffffff;            /* cards, panels */
+  --bw-bg-sunken: #ececee;
+  --bw-surface-glass: rgba(255, 255, 255, 0.65);
+  --bw-surface-glass-strong: rgba(255, 255, 255, 0.82);
+  --bw-hairline: rgba(0, 0, 0, 0.10);   /* 1px separators */
+  --bw-border: rgba(0, 0, 0, 0.14);
+
+  --bw-text: #1d1d1f;                   /* primary label */
+  --bw-text-secondary: #3c3c43cc;       /* secondary label (60%) */
+  --bw-text-tertiary: #3c3c4399;        /* tertiary label */
+  --bw-text-on-accent: #ffffff;
+
+  --bw-focus-ring: rgba(0, 122, 255, 0.45);
+
+  /* ---------------------------------------------------------------------------
+     Typography — the SF (San Francisco) system stack
+     --------------------------------------------------------------------------- */
+  --bw-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", "Segoe UI", Roboto, system-ui, sans-serif;
+  --bw-font-mono: "SF Mono", ui-monospace, "JetBrains Mono", "Menlo", "Cascadia Code",
+    Consolas, monospace;
+
+  --bw-text-xs: 0.75rem;    /* 12 */
+  --bw-text-sm: 0.875rem;   /* 14 */
+  --bw-text-base: 1rem;     /* 16 */
+  --bw-text-lg: 1.125rem;   /* 18 */
+  --bw-text-xl: 1.375rem;   /* 22 */
+  --bw-text-2xl: 1.75rem;   /* 28 */
+  --bw-text-3xl: 2.25rem;   /* 36 */
+  --bw-text-4xl: 3rem;      /* 48 */
+  --bw-text-5xl: 3.75rem;   /* 60 */
+
+  --bw-leading-tight: 1.1;
+  --bw-leading-snug: 1.3;
+  --bw-leading-normal: 1.55;
+
+  --bw-weight-regular: 400;
+  --bw-weight-medium: 500;
+  --bw-weight-semibold: 600;
+  --bw-weight-bold: 700;
+  --bw-tracking-tight: -0.02em;
+
+  /* ---------------------------------------------------------------------------
+     Spacing scale (4px base)
+     --------------------------------------------------------------------------- */
+  --bw-space-1: 0.25rem;
+  --bw-space-2: 0.5rem;
+  --bw-space-3: 0.75rem;
+  --bw-space-4: 1rem;
+  --bw-space-5: 1.5rem;
+  --bw-space-6: 2rem;
+  --bw-space-7: 3rem;
+  --bw-space-8: 4rem;
+  --bw-space-9: 6rem;
+
+  /* ---------------------------------------------------------------------------
+     Radii — macOS "continuous" rounded corners
+     --------------------------------------------------------------------------- */
+  --bw-radius-sm: 8px;
+  --bw-radius-md: 12px;
+  --bw-radius-lg: 18px;
+  --bw-radius-xl: 24px;
+  --bw-radius-2xl: 32px;
+  --bw-radius-pill: 999px;
+
+  /* ---------------------------------------------------------------------------
+     Shadows — soft, layered macOS depth
+     --------------------------------------------------------------------------- */
+  --bw-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --bw-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --bw-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --bw-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.18);
+  --bw-shadow-window: 0 30px 90px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.16);
+  --bw-shadow-glow: 0 8px 30px rgba(0, 122, 255, 0.35);
+
+  /* ---------------------------------------------------------------------------
+     Vibrancy / glass blur
+     --------------------------------------------------------------------------- */
+  --bw-blur-thin: saturate(180%) blur(10px);
+  --bw-blur: saturate(180%) blur(20px);
+  --bw-blur-thick: saturate(200%) blur(40px);
+
+  /* ---------------------------------------------------------------------------
+     Motion
+     --------------------------------------------------------------------------- */
+  --bw-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bw-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --bw-duration-fast: 140ms;
+  --bw-duration: 240ms;
+  --bw-duration-slow: 420ms;
+
+  /* ---------------------------------------------------------------------------
+     Layout
+     --------------------------------------------------------------------------- */
+  --bw-container: 1120px;
+  --bw-container-narrow: 760px;
+  --bw-z-nav: 100;
+  --bw-z-dock: 200;
+  --bw-z-modal: 1000;
+  --bw-z-toast: 1100;
+}
+
+/* =============================================================================
+   DARK theme — apply via <html data-theme="dark"> or prefers-color-scheme
+   ============================================================================= */
+:root[data-theme="dark"] {
+  --bw-bg: #0b0b0f;
+  --bw-bg-elevated: #1c1c1e;
+  --bw-bg-sunken: #000000;
+  --bw-surface-glass: rgba(30, 30, 34, 0.6);
+  --bw-surface-glass-strong: rgba(30, 30, 34, 0.82);
+  --bw-hairline: rgba(255, 255, 255, 0.12);
+  --bw-border: rgba(255, 255, 255, 0.16);
+
+  --bw-text: #f5f5f7;
+  --bw-text-secondary: #ebebf5b3;
+  --bw-text-tertiary: #ebebf580;
+  --bw-focus-ring: rgba(10, 132, 255, 0.55);
+
+  --bw-accent: #0a84ff;
+  --bw-shadow-window: 0 30px 90px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bw-bg: #0b0b0f;
+    --bw-bg-elevated: #1c1c1e;
+    --bw-bg-sunken: #000000;
+    --bw-surface-glass: rgba(30, 30, 34, 0.6);
+    --bw-surface-glass-strong: rgba(30, 30, 34, 0.82);
+    --bw-hairline: rgba(255, 255, 255, 0.12);
+    --bw-border: rgba(255, 255, 255, 0.16);
+    --bw-text: #f5f5f7;
+    --bw-text-secondary: #ebebf5b3;
+    --bw-text-tertiary: #ebebf580;
+    --bw-focus-ring: rgba(10, 132, 255, 0.55);
+    --bw-accent: #0a84ff;
+    --bw-shadow-window: 0 30px 90px rgba(0, 0, 0, 0.6), 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+}

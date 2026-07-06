@@ -1,0 +1,16 @@
+/* =============================================================================
+   Brionic Web Framework — single entry point.
+   Import this one file to get the whole design system:
+
+     import '@brionic/web-framework/styles/index.css';
+
+   …or in plain HTML / WordPress:
+
+     <link rel="stylesheet" href="/brionic/index.css" />
+   ============================================================================= */
+
+@import "./tokens.css";
+@import "./base.css";
+@import "./utilities.css";
+@import "./macos.css";
+@import "./components.css";

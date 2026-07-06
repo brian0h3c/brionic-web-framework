@@ -1,0 +1,18 @@
+---
+/**
+ * Hero — centered marketing hero with eyebrow, title, lead, and CTA slot.
+ */
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  class?: string;
+}
+const { eyebrow, title, lead, class: className = "" } = Astro.props;
+---
+<header class={`bw-hero bw-container ${className}`.trim()}>
+  {eyebrow && <span class="bw-eyebrow">{eyebrow}</span>}
+  <h1 class="bw-hero__title" set:html={title} />
+  {lead && <p class="bw-hero__lead">{lead}</p>}
+  <div class="bw-row bw-row--center"><slot /></div>
+</header>

@@ -1,0 +1,36 @@
+---
+/**
+ * Card — content surface. Optional gradient icon tile + title.
+ */
+export interface Props {
+  title?: string;
+  icon?: string;
+  /** CSS background for the icon tile (e.g. a token gradient). */
+  iconBg?: string;
+  hover?: boolean;
+  glass?: boolean;
+  accent?: boolean;
+  class?: string;
+}
+const {
+  title,
+  icon,
+  iconBg = "var(--bw-gradient-ocean)",
+  hover = false,
+  glass = false,
+  accent = false,
+  class: className = "",
+} = Astro.props;
+const classes = [
+  "bw-card",
+  hover && "bw-card--hover",
+  glass && "bw-card--glass",
+  accent && "bw-card--accent",
+  className,
+].filter(Boolean).join(" ");
+---
+<div class={classes}>
+  {icon && <div class="bw-card__icon" style={`background:${iconBg}`}>{icon}</div>}
+  {title && <h3 class="bw-card__title">{title}</h3>}
+  <div class="bw-card__text"><slot /></div>
+</div>

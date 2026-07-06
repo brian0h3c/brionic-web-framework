@@ -1,0 +1,50 @@
+{
+  "name": "@brionic/web-framework",
+  "version": "0.1.0",
+  "description": "Brionic Web Framework — a fast, secure, macOS-inspired design system and component library for building professional websites.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brionic Security LLC",
+  "homepage": "https://github.com/brian0h3c/brionic-web-framework",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brian0h3c/brionic-web-framework.git"
+  },
+  "keywords": [
+    "design-system",
+    "component-library",
+    "astro",
+    "macos",
+    "ui",
+    "brionic"
+  ],
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "exports": {
+    "./styles/*": "./src/styles/*",
+    "./components/*": "./src/components/*",
+    "./layouts/*": "./src/layouts/*"
+  },
+  "files": [
+    "src/styles",
+    "src/components",
+    "src/layouts"
+  ],
+  "dependencies": {
+    "astro": "^5.13.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.2"
+  },
+  "allowScripts": {
+    "esbuild@0.27.7": true,
+    "esbuild@0.25.12": true,
+    "sharp@0.34.5": true
+  }
+}

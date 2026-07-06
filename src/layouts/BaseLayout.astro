@@ -1,0 +1,61 @@
+---
+/**
+ * BaseLayout — the HTML shell every page uses.
+ * Loads the full framework stylesheet, sets sensible <head> defaults,
+ * ships an inline no-flash theme switcher, and applies security-friendly meta.
+ */
+import SEO from "../components/SEO.astro";
+import "../styles/index.css";
+
+export interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** "aurora" adds the animated macOS desktop backdrop to <body>. */
+  backdrop?: "plain" | "aurora";
+}
+
+const {
+  title,
+  description,
+  image,
+  noindex,
+  jsonLd,
+  backdrop = "plain",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <SEO
+      title={title}
+      description={description}
+      image={image}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
+    <!-- No-flash theme: respect a saved preference before paint. -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("bw-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class={backdrop === "aurora" ? "bw-aurora" : undefined}>
+    <slot />
+  </body>
+</html>

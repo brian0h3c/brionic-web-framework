@@ -1,0 +1,43 @@
+---
+/**
+ * Footer — simple, multi-column site footer.
+ */
+export interface FooterColumn {
+  heading: string;
+  links: { label: string; href: string }[];
+}
+export interface Props {
+  brand?: string;
+  tagline?: string;
+  columns?: FooterColumn[];
+  copyright?: string;
+}
+const {
+  brand = "Brionic",
+  tagline = "Fast, secure websites — built to last.",
+  columns = [],
+  copyright = `© ${new Date().getFullYear()} Brionic Security LLC`,
+} = Astro.props;
+---
+<footer class="bw-hairline-top">
+  <div class="bw-container bw-section">
+    <div class="bw-grid bw-grid--auto">
+      <div>
+        <div class="bw-navbar__brand">{brand}</div>
+        <p class="bw-muted" style="margin-top:var(--bw-space-2); max-width:28ch">{tagline}</p>
+      </div>
+      {columns.map((col) => (
+        <div>
+          <div class="bw-eyebrow" style="color:var(--bw-text-tertiary)">{col.heading}</div>
+          <ul style="list-style:none; padding:0; margin-top:var(--bw-space-3)" class="bw-stack">
+            {col.links.map((l) => (
+              <li><a class="bw-navbar__link" href={l.href}>{l.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <hr />
+    <p class="bw-muted" style="font-size:var(--bw-text-sm)">{copyright} · Proudly built in the USA 🇺🇸</p>
+  </div>
+</footer>

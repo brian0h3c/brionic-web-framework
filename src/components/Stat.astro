@@ -1,0 +1,11 @@
+---
+export interface Props {
+  value: string;
+  label: string;
+}
+const { value, label } = Astro.props;
+---
+<div class="bw-stat">
+  <div class="bw-stat__value bw-gradient-text">{value}</div>
+  <div class="bw-stat__label">{label}</div>
+</div>

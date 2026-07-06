@@ -1,0 +1,31 @@
+---
+/**
+ * Modal — native <dialog> with a tiny inline opener/closer script.
+ * Usage: <Modal id="demo" trigger="Open"> ...content... </Modal>
+ */
+export interface Props {
+  id: string;
+  trigger: string;
+  triggerVariant?: string;
+}
+const { id, trigger, triggerVariant = "bw-btn--ghost" } = Astro.props;
+---
+<button class={`bw-btn ${triggerVariant}`} data-bw-open={id}>{trigger}</button>
+<dialog id={id} class="bw-modal">
+  <div class="bw-modal__body">
+    <slot />
+    <div class="bw-row bw-row--between" style="margin-top:var(--bw-space-5)">
+      <span></span>
+      <button class="bw-btn bw-btn--ghost bw-btn--sm" data-bw-close={id}>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script is:inline data-bw-modal>
+  document.addEventListener("click", (e) => {
+    const opener = e.target.closest("[data-bw-open]");
+    if (opener) document.getElementById(opener.dataset.bwOpen)?.showModal();
+    const closer = e.target.closest("[data-bw-close]");
+    if (closer) document.getElementById(closer.dataset.bwClose)?.close();
+  });
+</script>

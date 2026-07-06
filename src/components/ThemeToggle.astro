@@ -1,0 +1,31 @@
+---
+/**
+ * ThemeToggle — switches between light and dark, persists the choice.
+ */
+---
+<button class="bw-btn bw-btn--glass bw-btn--sm bw-btn--pill" data-bw-theme-toggle aria-label="Toggle color theme">
+  <span data-bw-theme-icon>🌙</span>
+</button>
+
+<script is:inline data-bw-theme>
+  (() => {
+    const btn = document.querySelector("[data-bw-theme-toggle]");
+    const icon = document.querySelector("[data-bw-theme-icon]");
+    if (!btn) return;
+    const sync = () => {
+      const dark =
+        document.documentElement.dataset.theme === "dark" ||
+        (!document.documentElement.dataset.theme &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches);
+      if (icon) icon.textContent = dark ? "☀️" : "🌙";
+    };
+    btn.addEventListener("click", () => {
+      const cur = document.documentElement.dataset.theme;
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("bw-theme", next); } catch (_) {}
+      sync();
+    });
+    sync();
+  })();
+</script>

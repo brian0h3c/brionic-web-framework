@@ -1,0 +1,285 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import Hero from "../components/Hero.astro";
+import Button from "../components/Button.astro";
+import Badge from "../components/Badge.astro";
+import Card from "../components/Card.astro";
+import Alert from "../components/Alert.astro";
+import Window from "../components/Window.astro";
+import Dock from "../components/Dock.astro";
+import Switch from "../components/Switch.astro";
+import Accordion from "../components/Accordion.astro";
+import Modal from "../components/Modal.astro";
+import Stat from "../components/Stat.astro";
+import Footer from "../components/Footer.astro";
+
+const systemColors = [
+  ["Red", "#ff3b30"], ["Orange", "#ff9500"], ["Yellow", "#ffcc00"],
+  ["Green", "#34c759"], ["Mint", "#00c7be"], ["Teal", "#30b0c7"],
+  ["Cyan", "#32ade6"], ["Blue", "#007aff"], ["Indigo", "#5856d6"],
+  ["Purple", "#af52de"], ["Pink", "#ff2d55"], ["Brown", "#a2845e"],
+];
+
+const gradients = [
+  ["Brand", "var(--bw-gradient-brand)"],
+  ["Ocean", "var(--bw-gradient-ocean)"],
+  ["Sunset", "var(--bw-gradient-sunset)"],
+  ["Mint", "var(--bw-gradient-mint)"],
+];
+
+const dockItems = [
+  { label: "Design", icon: "🎨", bg: "var(--bw-gradient-brand)" },
+  { label: "Speed", icon: "⚡", bg: "var(--bw-gradient-sunset)" },
+  { label: "Secure", icon: "🔒", bg: "var(--bw-gradient-ocean)" },
+  { label: "SEO", icon: "🚀", bg: "var(--bw-gradient-mint)" },
+  { label: "Ship", icon: "📦", bg: "linear-gradient(135deg,#5856d6,#af52de)" },
+];
+
+const faqs = [
+  { summary: "How do I use the framework in a new site?", body: "Install the package or copy <code>src/styles</code> and <code>src/components</code> into any Astro project, then import <code>@brionic/web-framework/styles/index.css</code>." },
+  { summary: "Does it work in WordPress or plain HTML?", body: "Yes. Every class is <code>bw-</code> prefixed. Drop <code>index.css</code> into your theme and use the markup patterns — no build step required." },
+  { summary: "Is it fast and secure?", body: "It ships almost zero JavaScript, static output, and a hardened Content-Security-Policy in <code>public/_headers</code>." },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Brionic Web Framework",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Web",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+
+const section = "bw-container bw-section";
+---
+
+<BaseLayout
+  title="Brionic Web Framework — macOS-inspired design system"
+  description="A fast, secure, colorful component library and design system for building professional websites. macOS-inspired vibrancy, zero-JS by default."
+  backdrop="aurora"
+  jsonLd={jsonLd}
+>
+  <div style="padding-top:var(--bw-space-4)">
+    <Navbar
+      brand="◆ Brionic"
+      links={[
+        { label: "Colors", href: "#colors" },
+        { label: "Components", href: "#components" },
+        { label: "macOS", href: "#macos" },
+        { label: "Docs", href: "#usage" },
+      ]}
+    >
+      <div style="margin-left:var(--bw-space-3)"><ThemeToggle /></div>
+    </Navbar>
+  </div>
+
+  <Hero
+    eyebrow="Brionic Web Framework"
+    title={`Build <span class="bw-gradient-text">beautiful</span>, fast &amp; secure sites`}
+    lead="A macOS-inspired design system — colorful, professional, zero-JS by default. One repo to power every Brionic website and client upgrade."
+  >
+    <Button href="#components" variant="primary" size="lg" pill>Explore components</Button>
+    <Button href="#usage" variant="glass" size="lg" pill>Get started</Button>
+  </Hero>
+
+  <!-- Stats -->
+  <section class={section}>
+    <div class="bw-grid bw-grid--4">
+      <Stat value="20+" label="Components" />
+      <Stat value="0 KB" label="JS by default" />
+      <Stat value="100" label="Lighthouse target" />
+      <Stat value="A+" label="Security headers" />
+    </div>
+  </section>
+
+  <!-- Colors -->
+  <section id="colors" class={section}>
+    <span class="bw-eyebrow">Foundations</span>
+    <h2>A colorful, vivid palette</h2>
+    <p class="bw-lead">The full macOS system color set plus signature Brionic gradients.</p>
+
+    <div class="bw-grid bw-grid--auto" style="margin-top:var(--bw-space-6)">
+      {systemColors.map(([name, hex]) => (
+        <div class="bw-swatch">
+          <div class="bw-swatch__chip" style={`background:${hex}`}></div>
+          <div class="bw-swatch__name">{name}</div>
+          <div class="bw-swatch__hex">{hex}</div>
+        </div>
+      ))}
+    </div>
+
+    <div class="bw-grid bw-grid--4" style="margin-top:var(--bw-space-6)">
+      {gradients.map(([name, g]) => (
+        <div class="bw-swatch">
+          <div class="bw-swatch__chip" style={`background:${g};height:96px`}></div>
+          <div class="bw-swatch__name">{name} gradient</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Components -->
+  <section id="components" class={section}>
+    <span class="bw-eyebrow">Library</span>
+    <h2>Every element, ready to drop in</h2>
+
+    <!-- Buttons -->
+    <h3 style="margin-top:var(--bw-space-6)">Buttons</h3>
+    <div class="bw-row" style="margin-top:var(--bw-space-4)">
+      <Button variant="primary">Primary</Button>
+      <Button variant="brand">Brand</Button>
+      <Button variant="success">Success</Button>
+      <Button variant="danger">Danger</Button>
+      <Button variant="warning">Warning</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="glass">Glass</Button>
+      <Button variant="primary" pill>Pill</Button>
+    </div>
+
+    <!-- Badges -->
+    <h3 style="margin-top:var(--bw-space-6)">Badges</h3>
+    <div class="bw-row" style="margin-top:var(--bw-space-4)">
+      <Badge>Accent</Badge>
+      <Badge color="green" dot>Live</Badge>
+      <Badge color="orange" dot>Pending</Badge>
+      <Badge color="red" dot>Failed</Badge>
+      <Badge color="purple">New</Badge>
+      <Badge color="gray">Draft</Badge>
+    </div>
+
+    <!-- Cards -->
+    <h3 style="margin-top:var(--bw-space-6)">Cards</h3>
+    <div class="bw-grid bw-grid--3" style="margin-top:var(--bw-space-4)">
+      <Card title="Lightning fast" icon="⚡" iconBg="var(--bw-gradient-sunset)" hover>
+        Static output ships in milliseconds with near-perfect Core Web Vitals.
+      </Card>
+      <Card title="Secure by default" icon="🔒" iconBg="var(--bw-gradient-ocean)" hover>
+        No database, no admin panel — a hardened CSP and zero attack surface.
+      </Card>
+      <Card title="SEO ready" icon="🚀" iconBg="var(--bw-gradient-mint)" hover>
+        Structured data, canonical URLs, Open Graph and clean semantics baked in.
+      </Card>
+    </div>
+
+    <!-- Alerts -->
+    <h3 style="margin-top:var(--bw-space-6)">Alerts</h3>
+    <div class="bw-grid bw-grid--2" style="margin-top:var(--bw-space-4)">
+      <Alert variant="info" title="Heads up">Reusable across every Brionic site.</Alert>
+      <Alert variant="success" title="Deployed">Your changes are live.</Alert>
+      <Alert variant="warning" title="Review needed">Double-check the redirect map.</Alert>
+      <Alert variant="danger" title="Action required">A dependency needs updating.</Alert>
+    </div>
+
+    <!-- Form + toggles -->
+    <h3 style="margin-top:var(--bw-space-6)">Forms &amp; controls</h3>
+    <div class="bw-grid bw-grid--2" style="margin-top:var(--bw-space-4)">
+      <div class="bw-card">
+        <div class="bw-field">
+          <label class="bw-label" for="demo-email">Email</label>
+          <input class="bw-input" id="demo-email" type="email" placeholder="you@company.com" />
+        </div>
+        <div class="bw-field" style="margin-top:var(--bw-space-4)">
+          <label class="bw-label" for="demo-msg">Message</label>
+          <textarea class="bw-textarea" id="demo-msg" placeholder="How can we help?"></textarea>
+        </div>
+      </div>
+      <div class="bw-card bw-stack">
+        <Switch label="Enable dark mode auto-detect" checked />
+        <Switch label="Ship analytics-free" />
+        <div class="bw-segmented" role="tablist" style="margin-top:var(--bw-space-2)">
+          <span class="bw-segmented__item is-active">Monthly</span>
+          <span class="bw-segmented__item">Yearly</span>
+        </div>
+        <div style="margin-top:var(--bw-space-3)">
+          <div class="bw-progress"><div class="bw-progress__bar" style="width:72%"></div></div>
+        </div>
+        <div class="bw-row">
+          <span class="bw-spinner"></span>
+          <span class="bw-muted">Loading…</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accordion + Modal -->
+    <h3 style="margin-top:var(--bw-space-6)">Accordion &amp; modal</h3>
+    <div class="bw-grid bw-grid--2" style="margin-top:var(--bw-space-4); align-items:start">
+      <Accordion items={faqs} />
+      <div class="bw-card bw-stack">
+        <p class="bw-muted">Native <code>&lt;dialog&gt;</code> modal — accessible, no dependencies.</p>
+        <Modal id="demo-modal" trigger="Open modal" triggerVariant="bw-btn--primary">
+          <h3>Welcome to Brionic</h3>
+          <p class="bw-muted" style="margin-top:var(--bw-space-2)">
+            This dialog uses the native element with a glassy backdrop and spring motion.
+          </p>
+        </Modal>
+        <table class="bw-table" style="margin-top:var(--bw-space-3)">
+          <thead><tr><th>Site</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>brionicsecurity.com</td><td><Badge color="orange" dot>Rebuild</Badge></td></tr>
+            <tr><td>Client A</td><td><Badge color="green" dot>Live</Badge></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- macOS chrome -->
+  <section id="macos" class={section}>
+    <span class="bw-eyebrow">Signature look</span>
+    <h2>macOS window &amp; dock</h2>
+    <div class="bw-grid bw-grid--2" style="margin-top:var(--bw-space-5); align-items:center">
+      <Window title="Brionic — Terminal">
+        <pre class="bw-code"><code>$ npm create brionic-site
+✓ scaffolding design system
+✓ wiring SEO + security headers
+✓ deploy → static, fast, secure
+
+Ready in 0.42s ⚡</code></pre>
+      </Window>
+      <div class="bw-text-center">
+        <Dock items={dockItems} />
+        <p class="bw-muted" style="margin-top:var(--bw-space-4)">Hover the dock — magnification included.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Usage -->
+  <section id="usage" class={section}>
+    <span class="bw-eyebrow">Get started</span>
+    <h2>Pull the framework into any project</h2>
+    <div class="bw-grid bw-grid--2" style="margin-top:var(--bw-space-5); align-items:start">
+      <Card title="Astro / Node projects" icon="📦" iconBg="var(--bw-gradient-ocean)">
+        <pre class="bw-code"><code># add as a git dependency
+npm i github:brian0h3c/brionic-web-framework
+
+# then in your layout
+import '@brionic/web-framework/styles/index.css';
+import Button from '@brionic/web-framework/components/Button.astro';</code></pre>
+      </Card>
+      <Card title="WordPress / plain HTML" icon="🌐" iconBg="var(--bw-gradient-mint)">
+        <pre class="bw-code"><code>&lt;link rel="stylesheet" href="/brionic/index.css"&gt;
+
+&lt;a class="bw-btn bw-btn--primary"&gt;Get started&lt;/a&gt;
+&lt;span class="bw-badge bw-badge--green"&gt;Live&lt;/span&gt;</code></pre>
+      </Card>
+    </div>
+  </section>
+
+  <Footer
+    brand="◆ Brionic"
+    tagline="A macOS-inspired design system powering every Brionic website."
+    columns={[
+      { heading: "Framework", links: [
+        { label: "Colors", href: "#colors" },
+        { label: "Components", href: "#components" },
+        { label: "Usage", href: "#usage" },
+      ]},
+      { heading: "Brionic", links: [
+        { label: "Security", href: "https://brionicsecurity.com" },
+        { label: "Payments", href: "https://pay.brionicsecurity.com" },
+      ]},
+    ]}
+  />
+</BaseLayout>
