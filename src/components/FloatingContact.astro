@@ -13,6 +13,8 @@ export interface Channel {
   color: string;
   /** Open in a new tab (e.g. WhatsApp web). */
   external?: boolean;
+  /** Optional analytics event name (data-br-event) fired on click. */
+  event?: string;
 }
 export interface Props {
   channels: Channel[];
@@ -30,6 +32,7 @@ const { channels, toggleIcon = "💬", label = "Contact us", class: className = 
         href={c.href}
         target={c.external ? "_blank" : undefined}
         rel={c.external ? "noopener" : undefined}
+        data-br-event={c.event}
       >
         <span class="bw-fab__ic" style={`background:${c.color}`} aria-hidden="true" set:html={c.icon}></span>
         <span>{c.label}</span>
