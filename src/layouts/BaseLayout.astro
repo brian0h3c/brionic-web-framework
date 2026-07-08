@@ -17,6 +17,10 @@ export interface Props {
   backdrop?: "plain" | "aurora";
   /** Favicon href (svg/png/ico). Defaults to /favicon.svg. */
   favicon?: string;
+  /** Brionic Reports site key. When set, loads the privacy-first analytics tracker. */
+  analyticsId?: string;
+  /** Tracker script URL (defaults to the hosted Brionic Reports instance). */
+  analyticsSrc?: string;
 }
 
 const {
@@ -27,6 +31,8 @@ const {
   jsonLd,
   backdrop = "plain",
   favicon = "/favicon.svg",
+  analyticsId,
+  analyticsSrc = "https://reports.brionicsecurity.com/b.js",
 } = Astro.props;
 ---
 
@@ -57,6 +63,9 @@ const {
         } catch (_) {}
       })();
     </script>
+    {analyticsId && (
+      <script defer data-site={analyticsId} src={analyticsSrc}></script>
+    )}
   </head>
   <body class={backdrop === "aurora" ? "bw-aurora" : undefined}>
     <slot />
