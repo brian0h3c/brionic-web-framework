@@ -11,10 +11,12 @@ export interface Props {
   /** Human-readable "last updated" date. */
   updated?: string;
   noindex?: boolean;
+  /** Brionic Reports site key (forwarded to BaseLayout). */
+  analyticsId?: string;
 }
-const { title, description, updated, noindex } = Astro.props;
+const { title, description, updated, noindex, analyticsId } = Astro.props;
 ---
-<BaseLayout title={title} description={description} noindex={noindex}>
+<BaseLayout title={title} description={description} noindex={noindex} analyticsId={analyticsId}>
   <main class="bw-container bw-section">
     <article class="bw-prose">
       <h1>{title}</h1>
