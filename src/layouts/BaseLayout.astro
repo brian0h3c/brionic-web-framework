@@ -21,6 +21,10 @@ export interface Props {
   analyticsId?: string;
   /** Tracker script URL (defaults to the hosted Brionic Reports instance). */
   analyticsSrc?: string;
+  /** Google Search Console verification token (renders <meta name="google-site-verification">). */
+  googleVerification?: string;
+  /** Bing Webmaster verification token (renders <meta name="msvalidate.01">). */
+  bingVerification?: string;
 }
 
 const {
@@ -33,6 +37,8 @@ const {
   favicon = "/favicon.svg",
   analyticsId,
   analyticsSrc = "https://reports.brionicsecurity.com/b.js",
+  googleVerification,
+  bingVerification,
 } = Astro.props;
 ---
 
@@ -45,6 +51,12 @@ const {
     <meta name="theme-color" content="#0b0b0f" media="(prefers-color-scheme: dark)" />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" href={favicon} />
+    {googleVerification && (
+      <meta name="google-site-verification" content={googleVerification} />
+    )}
+    {bingVerification && (
+      <meta name="msvalidate.01" content={bingVerification} />
+    )}
     <SEO
       title={title}
       description={description}

@@ -13,10 +13,14 @@ export interface Props {
   noindex?: boolean;
   /** Brionic Reports site key (forwarded to BaseLayout). */
   analyticsId?: string;
+  /** Google Search Console verification token (forwarded to BaseLayout). */
+  googleVerification?: string;
+  /** Bing Webmaster verification token (forwarded to BaseLayout). */
+  bingVerification?: string;
 }
-const { title, description, updated, noindex, analyticsId } = Astro.props;
+const { title, description, updated, noindex, analyticsId, googleVerification, bingVerification } = Astro.props;
 ---
-<BaseLayout title={title} description={description} noindex={noindex} analyticsId={analyticsId}>
+<BaseLayout title={title} description={description} noindex={noindex} analyticsId={analyticsId} googleVerification={googleVerification} bingVerification={bingVerification}>
   <main class="bw-container bw-section">
     <article class="bw-prose">
       <h1>{title}</h1>
