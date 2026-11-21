@@ -2,8 +2,8 @@
 
 ## Requirements
 
-- Node.js 18+ (tested on Node 26)
-- npm 9+
+- Node.js 22.23.4+ (required by Astro 7; tested on Node 26)
+- npm 9.6.5+
 
 ## 1. Run the framework locally
 
@@ -11,14 +11,12 @@
 git clone https://github.com/brian0h3c/brionic-web-framework.git
 cd brionic-web-framework
 npm install
-# npm 11 approves native install scripts separately:
-npm approve-scripts esbuild sharp
 npm run dev        # living style guide → http://localhost:4321
 npm run build      # static output → dist/
 ```
 
-> **npm 11 note:** after `npm install`, run `npm approve-scripts esbuild sharp`
-> or the build will fail (esbuild/sharp need their native binaries).
+> **npm 11 note:** Astro 7 no longer needs native install scripts. If npm lists
+> `fsevents` (macOS only) as pending approval, the build does not need it.
 
 ## 2. Scaffold a new site (recommended)
 
@@ -43,6 +41,9 @@ Update the framework later with:
 ```bash
 npm update @brionic/web-framework
 ```
+
+A site's own `astro` version must match the framework's major version, or npm
+installs two copies of Astro. See [Upgrading to 0.2.0](../CHANGELOG.md#020--2026-11-21).
 
 ## 3. Use in an existing Astro project
 

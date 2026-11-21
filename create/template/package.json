@@ -9,8 +9,11 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.0",
+    "@astrojs/sitemap": "^3.7.6",
     "@brionic/web-framework": "github:brian0h3c/brionic-web-framework",
-    "astro": "^5.13.0"
+    "astro": "^7.4.13"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }
