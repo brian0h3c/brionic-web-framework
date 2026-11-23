@@ -11,6 +11,8 @@ export interface Props {
   url?: string;
   /** Absolute URL to a social share image (1200x630 recommended). */
   image?: string;
+  /** Alt text for the share image. */
+  imageAlt?: string;
   siteName?: string;
   locale?: string;
   type?: "website" | "article";
@@ -25,6 +27,7 @@ const {
   description,
   url = Astro.url.href,
   image,
+  imageAlt,
   siteName = "Brionic",
   locale = "en_US",
   type = "website",
@@ -46,12 +49,14 @@ const {
 <meta property="og:site_name" content={siteName} />
 <meta property="og:locale" content={locale} />
 {image && <meta property="og:image" content={image} />}
+{image && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
 
 <!-- Twitter -->
 <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 {image && <meta name="twitter:image" content={image} />}
+{image && imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
 
 {
   jsonLd && (

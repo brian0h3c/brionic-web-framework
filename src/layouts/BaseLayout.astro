@@ -11,6 +11,10 @@ export interface Props {
   title: string;
   description: string;
   image?: string;
+  /** Alt text for the social share image. */
+  imageAlt?: string;
+  /** og:site_name. Defaults to "Brionic". */
+  siteName?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** "aurora" adds the animated macOS desktop backdrop to <body>. */
@@ -31,6 +35,8 @@ const {
   title,
   description,
   image,
+  imageAlt,
+  siteName,
   noindex,
   jsonLd,
   backdrop = "plain",
@@ -61,6 +67,8 @@ const {
       title={title}
       description={description}
       image={image}
+      imageAlt={imageAlt}
+      siteName={siteName}
       noindex={noindex}
       jsonLd={jsonLd}
     />
@@ -75,6 +83,8 @@ const {
         } catch (_) {}
       })();
     </script>
+    <!-- Extra <head> tags from the page (icons, manifests, alternates). -->
+    <slot name="head" />
     {analyticsId && (
       <script defer data-site={analyticsId} src={analyticsSrc}></script>
     )}

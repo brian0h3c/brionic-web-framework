@@ -2,6 +2,15 @@
 
 All notable changes to the Brionic Web Framework.
 
+## [0.2.1] — 2026-11-22
+
+### Added
+- `BaseLayout`: optional `siteName` (og:site_name, still "Brionic" by default) and `imageAlt`
+  (og:image:alt / twitter:image:alt), forwarded to `SEO`.
+- `BaseLayout`: a `head` slot for extra `<head>` tags such as an apple-touch-icon or web manifest.
+
+No change for existing sites that don't set them.
+
 ## [0.2.0] — 2026-11-21
 
 Astro 7. Fixes the security advisories reported by `npm audit` against Astro 5
