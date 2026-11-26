@@ -2,6 +2,11 @@
 
 All notable changes to the Brionic Web Framework.
 
+## Unreleased
+
+### Removed
+- `BaseLayout` no longer emits `<meta name="generator">`, so pages don't advertise the Astro version.
+
 ## [0.2.1] — 2026-11-22
 
 ### Added
