@@ -82,7 +82,7 @@ const {
         } catch (_) {}
       })();
     </script>
-    <!-- Extra <head> tags from the page (icons, manifests, alternates). -->
+    {/* Extra head tags from the page (icons, manifests, alternates). */}
     <slot name="head" />
     {analyticsId && (
       <script defer data-site={analyticsId} src={analyticsSrc}></script>
