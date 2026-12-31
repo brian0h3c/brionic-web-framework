@@ -2,17 +2,17 @@
 
 All notable changes to the Brionic Web Framework.
 
-## 0.2.2 - 2026-12-30
+## [0.2.2] — 2026-12-30
 
-- BaseLayout: a comment containing a literal `<head>` made Astro 7 print part of
-  it as text at the top of every page. It is now a template comment.
-- BaseLayout no longer emits the generator meta tag.
-- Patched css-what and domutils through overrides.
-
-## Unreleased
+### Fixed
+- `BaseLayout`: a comment containing a literal `<head>` made Astro 7 print part of it as text at
+  the top of every page. It is now a template comment.
 
 ### Removed
 - `BaseLayout` no longer emits `<meta name="generator">`, so pages don't advertise the Astro version.
+
+### Security
+- Patched `css-what` and `domutils` through overrides.
 
 ## [0.2.1] — 2026-11-22
 
