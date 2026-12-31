@@ -4,9 +4,10 @@ All notable changes to the Brionic Web Framework.
 
 ## [0.2.2] — 2026-12-30
 
-### Fixed
-- `BaseLayout`: a comment containing a literal `<head>` made Astro 7 print part of it as text at
-  the top of every page. It is now a template comment.
+### Changed
+- `BaseLayout`: the note about the `head` slot is a template comment, so it is no longer sent to
+  browsers. Nothing visible changes. (The commit message for 0.2.2 says it leaked onto the page;
+  that was a misreading.)
 
 ### Removed
 - `BaseLayout` no longer emits `<meta name="generator">`, so pages don't advertise the Astro version.
